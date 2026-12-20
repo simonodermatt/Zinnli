@@ -15,7 +15,7 @@ Eine installierbare **Progressive Web App (PWA)** fürs Zinngießen an Silvester
 - ✨ **Demo-Guss:** Realistische Zinnguss-Testfotos direkt im Browser, um alles schon vor Silvester zu testen.
 - 📤 **Share-Card (PNG):** Erstellt eine teilbare 1080×1350-Ergebniskarte für WhatsApp/Instagram (Web Share API + Download-Fallback).
 - 📜 **Gieß-Protokoll:** Speichert eure Silvester-Runde lokal auf dem Handy (`localStorage`).
-- 🌍 **Auto-Translate nach Handysprache:** Erkennt automatisch die Sprache des Smartphones (`navigator.languages`). **DE, EN, FR, IT und ES** sind komplett offline & mit eigenem Wortwitz eingebaut; alle weiteren Sprachen werden automatisch online übersetzt (MyMemory API mit lokalem Cache & Englisch-Fallback). In der Kopfzeile lässt sich die Sprache auch manuell umschalten.
+- 🌍 **Auto-Translate nach Handysprache:** Erkennt automatisch die Sprache des Smartphones (`navigator.languages`). **DE, EN, FR, IT, ES und RU** sind komplett offline & mit eigenem Wortwitz eingebaut; alle weiteren Sprachen werden automatisch online übersetzt (MyMemory API mit lokalem Cache & Englisch-Fallback). In der Kopfzeile lässt sich die Sprache auch manuell umschalten.
 - 📲 **Offline-PWA:** Service Worker + Web App Manifest + iOS- & Android-Icons.
 
 ## Lokal testen
