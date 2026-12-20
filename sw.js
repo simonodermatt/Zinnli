@@ -1,11 +1,16 @@
-const CACHE_NAME = 'zinnli-v1.0.0';
+const CACHE_NAME = 'zinnli-v1.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/style.css',
   './data/symbols.json',
+  './data/i18n/en.json',
+  './data/i18n/fr.json',
+  './data/i18n/it.json',
+  './data/i18n/es.json',
   './js/config.js',
+  './js/i18n.js',
   './js/app.js',
   './js/camera.js',
   './js/demo.js',

@@ -125,9 +125,10 @@ function shapeDistance(a, b) {
 
 export function matchShape(scannedDesc, symbols, topN = 5) {
   const templates = buildTemplateIndex(symbols);
+  const byId = new Map(symbols.map((s) => [s.id, s]));
   const scored = templates.map(({ symbol, desc }) => {
     const dist = shapeDistance(scannedDesc, desc);
-    return { symbol, dist };
+    return { symbol: byId.get(symbol.id) || symbol, dist };
   });
 
   scored.sort((x, y) => x.dist - y.dist);

@@ -3,6 +3,8 @@
  * Rendert eine teilbare 1080x1350 PNG-Karte für WhatsApp, Instagram & Silvester-Gruppenchats.
  */
 
+import { t } from './i18n.js';
+
 function wrapText(ctx, text, maxWidth) {
   const words = text.split(/\s+/);
   const lines = [];
@@ -96,12 +98,12 @@ export async function renderShareCardBlob(prediction, contourPts = null) {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffd166';
   ctx.font = '700 30px system-ui, -apple-system, sans-serif';
-  ctx.fillText(`ZINNLI  ·  SILVESTER-ORAKEL ${prediction.year}`, W / 2, 242);
+  ctx.fillText(t('shareHeader', { year: prediction.year }), W / 2, 242);
 
   if (prediction.personName) {
     ctx.fillStyle = '#a5f3fc';
     ctx.font = '600 34px system-ui, -apple-system, sans-serif';
-    ctx.fillText(`Für ${prediction.personName}`, W / 2, 290);
+    ctx.fillText(t('shareFor', { name: prediction.personName }), W / 2, 290);
   }
 
   // Hauptkarte
@@ -172,7 +174,7 @@ export async function renderShareCardBlob(prediction, contourPts = null) {
   const stars = '★'.repeat(prediction.luck) + '☆'.repeat(5 - prediction.luck);
   ctx.fillStyle = '#ffd166';
   ctx.font = '600 34px system-ui, -apple-system, sans-serif';
-  ctx.fillText(`Glücksfaktor ${stars}  ·  ${prediction.confidence}% Match`, W / 2, 766);
+  ctx.fillText(t('shareLuckLine', { stars, conf: prediction.confidence }), W / 2, 766);
 
   // Haupttext
   ctx.fillStyle = '#e2e8f0';
@@ -190,7 +192,7 @@ export async function renderShareCardBlob(prediction, contourPts = null) {
   ctx.fill();
   ctx.fillStyle = '#ffd166';
   ctx.font = '700 24px system-ui, -apple-system, sans-serif';
-  ctx.fillText(`MOTTO ${prediction.year}`, W / 2, Math.max(y + 62, 1060));
+  ctx.fillText(t('shareMottoLabel', { year: prediction.year }), W / 2, Math.max(y + 62, 1060));
   ctx.fillStyle = '#fff8e1';
   ctx.font = '600 31px system-ui, -apple-system, sans-serif';
   ctx.fillText(`„${prediction.motto}“`, W / 2, Math.max(y + 106, 1104));
@@ -198,7 +200,7 @@ export async function renderShareCardBlob(prediction, contourPts = null) {
   // Footer
   ctx.fillStyle = 'rgba(203, 213, 225, 0.6)';
   ctx.font = '500 24px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Gegossen & gedeutet mit Zinnli · 100 % lokal auf dem Gerät', W / 2, 1280);
+  ctx.fillText(t('shareFooter'), W / 2, 1280);
 
   return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
 }
@@ -209,12 +211,17 @@ export async function shareOrDownloadCard(prediction, contourPts = null) {
 
   const safeName = prediction.symbolId || 'orakel';
   const file = new File([blob], `zinnli-${prediction.year}-${safeName}.png`, { type: 'image/png' });
-  const shareText = `Mein Zinnli-Orakel ${prediction.year}: ${prediction.emoji} ${prediction.symbolName} – „${prediction.motto}“`;
+  const shareText = t('shareText', {
+    year: prediction.year,
+    emoji: prediction.emoji,
+    name: prediction.symbolName,
+    motto: prediction.motto
+  });
 
   if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
     try {
       await navigator.share({
-        title: `Zinnli Silvester-Orakel ${prediction.year}`,
+        title: t('shareTitle', { year: prediction.year }),
         text: shareText,
         files: [file]
       });

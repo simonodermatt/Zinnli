@@ -1,8 +1,18 @@
 /**
- * Zinnli – Hauptsteuerung (Zero-Build ES-Module PWA)
+ * Zinnli – Hauptsteuerung (Zero-Build ES-Module PWA mit Auto-Translate)
  */
 
 import { ZINNLI_CONFIG } from './config.js';
+import {
+  getLangState,
+  refreshLangState,
+  setStoredLangPref,
+  loadSymbolPack,
+  localizeSymbol,
+  applyDomTranslations,
+  translatePredictionOnline,
+  t
+} from './i18n.js';
 import {
   prepareAnalysisCanvas,
   toBlurredGrayscale,
@@ -34,7 +44,9 @@ import {
 import { initStarfield, launchSparkBurst, playOracleChime } from './fx.js';
 
 const state = {
+  baseSymbols: [],
   symbols: [],
+  symbolPack: null,
   mode: 'funny',
   personName: '',
   soundEnabled: false,
@@ -88,6 +100,53 @@ function syncModeButtons() {
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.mode === state.mode);
   });
+}
+
+function updateLangUI() {
+  const ls = getLangState();
+  const displayCode = (ls.onlineTarget || ls.uiLang).toUpperCase();
+  $('lang-badge').textContent = displayCode;
+  $('lang-auto-sub').textContent = ls.deviceRaw.toUpperCase();
+
+  document.querySelectorAll('.lang-option').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.lang === ls.pref);
+  });
+
+  const note = $('lang-note');
+  if (ls.onlineTarget) {
+    note.textContent = t('langAutoOnlineNote', { detected: ls.deviceRaw.toUpperCase() });
+  } else if (ls.isAuto) {
+    note.textContent = t('langAutoDesc', { detected: ls.deviceRaw.toUpperCase() });
+  } else {
+    note.textContent = '';
+  }
+}
+
+async function applyLanguageAndPack() {
+  const ls = refreshLangState();
+  state.symbolPack = await loadSymbolPack(ls.uiLang);
+  state.symbols = state.baseSymbols.map((sym) => localizeSymbol(sym, state.symbolPack));
+
+  // Matches mit lokalisierten Namen aktualisieren
+  if (state.matches.length) {
+    state.matches = state.matches.map((m) => {
+      const updated = state.symbols.find((s) => s.id === m.symbol.id);
+      return updated ? { ...m, symbol: updated } : m;
+    });
+  }
+
+  applyDomTranslations(ZINNLI_CONFIG.targetYear);
+  updateLangUI();
+
+  if (state.gray) renderTunePreview();
+  if (state.activePrediction) {
+    const sym = state.symbols.find((s) => s.id === state.activePrediction.symbolId);
+    if (sym) {
+      applySelectedSymbol(sym, state.activePrediction.confidence, false);
+    } else {
+      renderResultView();
+    }
+  }
 }
 
 function updateHistoryBadge() {
@@ -225,8 +284,8 @@ function renderTunePreview() {
   const analyzeBtn = $('btn-analyze');
 
   if (!seg || state.contour.length < 4) {
-    $('tune-status').textContent = 'Noch kein klarer Umriss gefunden';
-    warn.textContent = 'Schiebe den Regler oder tippe auf „Invertieren“, bis die Figur leuchtet.';
+    $('tune-status').textContent = t('tuneNoContour');
+    warn.textContent = t('tuneNoContourWarn');
     warn.classList.remove('hidden');
     analyzeBtn.disabled = true;
     return;
@@ -240,16 +299,18 @@ function renderTunePreview() {
     chips.appendChild(span);
   };
 
-  addChip('✓ Kontur erkannt');
-  if (seg.holeCount > 0) addChip(`🕳️ ${seg.holeCount} Öffnung${seg.holeCount > 1 ? 'en' : ''}`);
-  if (seg.dropletCount > 0) addChip(`💧 +${seg.dropletCount} Tropfen`);
+  addChip(t('tuneContourOk'));
+  if (seg.holeCount > 0) {
+    addChip(seg.holeCount > 1 ? t('tuneHoleMany', { n: seg.holeCount }) : t('tuneHoleOne'));
+  }
+  if (seg.dropletCount > 0) addChip(t('tuneDrop', { n: seg.dropletCount }));
 
   if (seg.tooMessy) {
-    $('tune-status').textContent = 'Fast geschafft – Schatten kurz prüfen';
-    warn.textContent = 'Die Maske ist sehr klein oder groß. Ein kurzer Zug am Regler verbessert das Ergebnis.';
+    $('tune-status').textContent = t('tuneMessy');
+    warn.textContent = t('tuneMessyWarn');
     warn.classList.remove('hidden');
   } else {
-    $('tune-status').textContent = 'Sieht super aus! Passt der leuchtende Umriss?';
+    $('tune-status').textContent = t('tuneLooksGood');
     warn.classList.add('hidden');
   }
 }
@@ -297,7 +358,7 @@ function drawContourOnCanvas(canvas, contourPts, stroke = '#67e8f9') {
 
 function runAnalysisAndReveal() {
   if (!state.descriptors || !state.symbols.length) {
-    showToast('Bitte zuerst eine klare Kontur einstellen.');
+    showToast(t('toastNeedContour'));
     return;
   }
 
@@ -306,14 +367,13 @@ function runAnalysisAndReveal() {
   state.matches = matchResult.topMatches;
   state.isLowConfidence = matchResult.isLowConfidence;
 
-  // Reveal-Animation mit Spannung
   drawContourOnCanvas($('reveal-canvas'), state.contour, '#67e8f9');
   showScreen('reveal');
 
   const phrases = [
-    ['Zinn-Umriss vermessen …', 'Hu-Momente & Konturen tanzen im Wasser'],
-    ['Orakel-Geister befragt …', 'Suche nach der passendsten Form'],
-    [`Glück für ${ZINNLI_CONFIG.targetYear} berechnet …`, 'Gleich gibt’s die Wahrheit!']
+    [t('revealStep1Title'), t('revealStep1Sub')],
+    [t('revealStep2Title'), t('revealStep2Sub')],
+    [t('revealStep3Title', { year: ZINNLI_CONFIG.targetYear }), t('revealStep3Sub')]
   ];
   let step = 0;
   $('reveal-title').textContent = phrases[0][0];
@@ -354,6 +414,18 @@ function applySelectedSymbol(symbol, confidence, saveNow = false) {
     state.currentScanSaved = true;
     updateHistoryBadge();
   }
+
+  // Bei seltenen Handysprachen: automatisch online nachübersetzen (mit leisem EN-Fallback)
+  const target = getLangState().onlineTarget;
+  if (target && navigator.onLine) {
+    const reqId = pred.id;
+    translatePredictionOnline(pred, target).then((translated) => {
+      if (state.activePrediction && state.activePrediction.id === reqId && getLangState().onlineTarget === target) {
+        state.activePrediction = translated;
+        renderResultView();
+      }
+    });
+  }
 }
 
 function renderResultView() {
@@ -362,34 +434,34 @@ function renderResultView() {
 
   drawContourOnCanvas($('result-contour-canvas'), state.contour, '#67e8f9');
   $('result-symbol-path').setAttribute('d', p.svgPath);
-  $('result-confidence').textContent = `${p.confidence} % Match`;
-  $('result-intro').textContent = p.personName ? `${p.intro} für ${p.personName}` : p.intro;
+  $('result-confidence').textContent = t('matchLabel', { n: p.confidence });
+  $('result-intro').textContent = p.personName ? t('oracleIntroFor', { intro: p.intro, name: p.personName }) : p.intro;
   $('result-emoji').textContent = p.emoji;
   $('result-name').textContent = p.symbolName;
   const stars = '★'.repeat(p.luck) + '☆'.repeat(5 - p.luck);
-  $('result-meta').textContent = `${p.category} · Glück ${stars}`;
+  $('result-meta').textContent = `${p.category} · ${t('luckLabel')} ${stars}`;
   $('result-main').textContent = p.mainText;
   $('result-bonus').textContent = p.bonusText;
   $('motto-year').textContent = String(p.year);
   $('result-motto').textContent = `„${p.motto}“`;
   $('result-lucky').textContent = p.luckyItem;
 
-  // Echte Geometrie-Merkmale
   const traitList = $('result-traits');
   traitList.innerHTML = '';
-  for (const t of p.traits || []) {
+  for (const tr of p.traits || []) {
     const div = document.createElement('div');
     div.className = 'trait-item';
-    const text = p.mode === 'classic' ? t.classic : t.funny;
-    div.innerHTML = `<strong>${t.label}:</strong> `;
+    const text = p.mode === 'classic' ? tr.classic : tr.funny;
+    const strong = document.createElement('strong');
+    strong.textContent = `${tr.label}: `;
+    div.appendChild(strong);
     div.appendChild(document.createTextNode(text));
     traitList.appendChild(div);
   }
 
-  // Rorschach-Auswahl
   $('rorschach-hint').textContent = state.isLowConfidence
-    ? 'Knapper Guss – was erkennst du?'
-    : 'Tippe auf eine Alternative';
+    ? t('rorschachLowHint')
+    : t('rorschachHint');
 
   const grid = $('match-candidates');
   grid.innerHTML = '';
@@ -400,7 +472,7 @@ function renderResultView() {
     btn.innerHTML = `<span>${m.symbol.emoji} ${m.symbol.name}</span><small>${m.confidence} %</small>`;
     btn.addEventListener('click', () => {
       applySelectedSymbol(m.symbol, m.confidence, false);
-      showToast(`Neu gedeutet als ${m.symbol.emoji} ${m.symbol.name}`);
+      showToast(t('toastReinterpreted', { emoji: m.symbol.emoji, name: m.symbol.name }));
     });
     grid.appendChild(btn);
   });
@@ -413,24 +485,27 @@ function renderHistoryModal() {
   $('btn-clear-history').classList.toggle('hidden', list.length === 0);
 
   if (list.length === 0) {
-    container.innerHTML = '<div class="history-empty">Noch kein Guss im Protokoll.<br/>Los geht’s – scannt das erste Zinnli! ✨</div>';
+    container.innerHTML = `<div class="history-empty">${t('historyEmpty')}</div>`;
     return;
   }
+
+  const locale = getLangState().onlineTarget || getLangState().uiLang;
+  const timeSuffix = t('timeUnit');
 
   for (const item of list) {
     const row = document.createElement('div');
     row.className = 'history-item';
 
-    const dateStr = new Date(item.timestamp).toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' });
+    const dateStr = new Date(item.timestamp).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
     const titleText = item.personName ? `${item.personName}: ${item.symbolName}` : item.symbolName;
 
     row.innerHTML = `
       <div class="h-emoji">${item.emoji}</div>
       <div class="h-info">
         <div class="h-title"></div>
-        <div class="h-sub">${item.category} · ${dateStr} Uhr</div>
+        <div class="h-sub">${item.category} · ${dateStr}${timeSuffix ? ` ${timeSuffix}` : ''}</div>
       </div>
-      <button class="h-del" type="button" aria-label="Löschen">🗑️</button>
+      <button class="h-del" type="button" aria-label="${t('deleteAria')}">🗑️</button>
     `;
     row.querySelector('.h-title').textContent = titleText;
 
@@ -470,7 +545,7 @@ async function handleFileSelection(file) {
     const canvas = await loadImageFileToCanvas(file, 1024);
     loadSourceIntoTuner(canvas);
   } catch (err) {
-    showToast(err.message || 'Foto konnte nicht geladen werden.');
+    showToast(err.message || t('toastLoadError'));
   }
 }
 
@@ -478,9 +553,9 @@ async function openLiveCameraView() {
   showScreen('camera');
   try {
     await startLiveCamera($('camera-video'));
-  } catch (err) {
+  } catch {
     showScreen('home');
-    showToast('Live-Kamera blockiert – öffne native Kamera.');
+    showToast(t('toastCamFallback'));
     $('input-camera').click();
   }
 }
@@ -492,12 +567,12 @@ function setupInstallBanner() {
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     state.deferredInstallPrompt = e;
-    $('install-text').textContent = 'Zinnli als App installieren';
+    $('install-text').textContent = t('installBannerBtn');
     banner.classList.remove('hidden');
   });
 
   if (isIOS()) {
-    $('install-text').textContent = 'Auf dem iPhone installieren (Anleitung)';
+    $('install-text').textContent = t('installBannerIos');
     banner.classList.remove('hidden');
   }
 
@@ -516,6 +591,19 @@ function setupInstallBanner() {
 function bindEvents() {
   $('btn-home').addEventListener('click', () => showScreen('home'));
 
+  $('btn-lang').addEventListener('click', () => {
+    updateLangUI();
+    openModal('modal-lang');
+  });
+
+  document.querySelectorAll('.lang-option').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      setStoredLangPref(btn.dataset.lang);
+      await applyLanguageAndPack();
+      closeModal('modal-lang');
+    });
+  });
+
   $('btn-sound').addEventListener('click', () => {
     state.soundEnabled = !state.soundEnabled;
     $('sound-icon').textContent = state.soundEnabled ? '🔔' : '🔇';
@@ -532,14 +620,13 @@ function bindEvents() {
     clearHistory();
     updateHistoryBadge();
     renderHistoryModal();
-    showToast('Protokoll geleert');
+    showToast(t('toastHistoryCleared'));
   });
 
   document.querySelectorAll('[data-close]').forEach((el) => {
     el.addEventListener('click', () => closeModal(el.dataset.close));
   });
 
-  // Mode toggle (synced between home & result)
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.mode = btn.dataset.mode;
@@ -553,7 +640,6 @@ function bindEvents() {
     });
   });
 
-  // Photo inputs
   $('btn-open-camera').addEventListener('click', () => $('input-camera').click());
   $('btn-open-gallery').addEventListener('click', () => $('input-gallery').click());
   $('btn-camera-native').addEventListener('click', () => { stopLiveCamera(); $('input-camera').click(); });
@@ -567,21 +653,18 @@ function bindEvents() {
     e.target.value = '';
   });
 
-  // Live scanner
   $('btn-open-live').addEventListener('click', openLiveCameraView);
   $('btn-camera-close').addEventListener('click', () => showScreen('home'));
   $('btn-shutter').addEventListener('click', () => {
     const canvas = captureVideoFrame($('camera-video'), 1024);
-    loadSourceIntoTuner(canvas, 'Foto aufgenommen!');
+    loadSourceIntoTuner(canvas, t('toastPhotoLoaded'));
   });
 
-  // Demo generator
   $('btn-try-demo').addEventListener('click', () => {
     const demo = generateDemoTinCanvas(state.symbols);
-    loadSourceIntoTuner(demo.canvas, `Demo-Guss geladen (${demo.demoEmoji} Test)`);
+    loadSourceIntoTuner(demo.canvas, t('toastDemoLoaded', { emoji: demo.demoEmoji }));
   });
 
-  // Tuner controls
   $('slider-threshold').addEventListener('input', (e) => {
     state.threshold = Number(e.target.value);
     $('threshold-value').textContent = String(state.threshold);
@@ -615,13 +698,12 @@ function bindEvents() {
     $('threshold-value').textContent = String(state.threshold);
     $('btn-toggle-invert').classList.toggle('active', state.invert);
     recomputeSegmentation();
-    showToast('Auto-Kontrast angewendet');
+    showToast(t('toastAutoContrast'));
   });
 
   $('btn-retake').addEventListener('click', () => showScreen('home'));
   $('btn-analyze').addEventListener('click', runAnalysisAndReveal);
 
-  // Result actions
   $('btn-result-new').addEventListener('click', () => showScreen('home'));
   $('btn-save-note').addEventListener('click', () => {
     $('input-name').value = '';
@@ -635,17 +717,17 @@ function bindEvents() {
     const sym = state.symbols[idx];
     const conf = 52 + Math.floor(Math.random() * 26);
     applySelectedSymbol(sym, conf, false);
-    showToast(`Zufallsorakel: ${sym.emoji} ${sym.name}`);
+    showToast(t('toastSurprise', { emoji: sym.emoji, name: sym.name }));
   });
 
   $('btn-share').addEventListener('click', async () => {
     if (!state.activePrediction) return;
     try {
       const outcome = await shareOrDownloadCard(state.activePrediction, state.contour);
-      if (outcome === 'shared') showToast('Orakel-Karte geteilt! 🥂');
-      else if (outcome === 'downloaded') showToast('Orakel-Karte gespeichert! 📥');
+      if (outcome === 'shared') showToast(t('toastShared'));
+      else if (outcome === 'downloaded') showToast(t('toastDownloaded'));
     } catch (err) {
-      showToast(err.message || 'Teilen hat nicht geklappt.');
+      showToast(err.message || t('toastShareError'));
     }
   });
 }
@@ -660,22 +742,29 @@ async function registerServiceWorker() {
 
 async function init() {
   $('year-badge').textContent = String(ZINNLI_CONFIG.targetYear);
-  $('hero-year').textContent = String(ZINNLI_CONFIG.targetYear);
   initStarfield($('starfield-canvas'));
   updateHistoryBadge();
   syncModeButtons();
   bindEvents();
   setupInstallBanner();
 
+  // UI sofort in der erkannten Handysprache rendern
+  applyDomTranslations(ZINNLI_CONFIG.targetYear);
+  updateLangUI();
+
   try {
-    const res = await fetch('./data/symbols.json');
-    state.symbols = await res.json();
-    // Templates im Leerlauf vorbereiten, damit die Analyse sofort reagiert.
+    const [symRes, pack] = await Promise.all([
+      fetch('./data/symbols.json'),
+      loadSymbolPack(getLangState().uiLang)
+    ]);
+    state.baseSymbols = await symRes.json();
+    state.symbolPack = pack;
+    state.symbols = state.baseSymbols.map((sym) => localizeSymbol(sym, pack));
     setTimeout(() => {
-      try { buildTemplateIndex(state.symbols); } catch { /* ignore */ }
+      try { buildTemplateIndex(state.baseSymbols); } catch { /* ignore */ }
     }, 120);
   } catch {
-    showToast('Symbolbibliothek konnte nicht geladen werden.');
+    showToast(t('toastSymbolsError'));
   }
 
   registerServiceWorker();

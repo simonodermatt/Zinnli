@@ -1,0 +1,397 @@
+{
+  "categories": {
+    "Liebe": "Amour",
+    "Glück": "Chance",
+    "Abenteuer": "Aventure",
+    "Karriere": "Carrière",
+    "Mystik": "Mystique",
+    "Chaos": "Chaos",
+    "Genuss": "Plaisir"
+  },
+  "symbols": {
+    "herz": {
+      "name": "Cœur",
+      "classic": "Une grande tendresse, de l'harmonie et de belles rencontres marqueront ta nouvelle année. Une histoire de cœur est enfin prête à s'épanouir.",
+      "funny": "Ton année s'annonce tellement romantique que même tes recommandations Netflix vont rougir – ou alors tu vas juste retomber fou amoureux de ton canapé et d'un très bon fromage.",
+      "roastExtra": "Conseil de pro : évite quand même de planifier le mariage dès le premier café.",
+      "motto": "Plus de feeling, moins de prise de tête.",
+      "luckyItem": "Une tablette de chocolat scandaleusement bonne"
+    },
+    "stern": {
+      "name": "Étoile",
+      "classic": "Une année chanceuse, rayonnante et pleine d'accomplissement. Un vœu que tu chéris depuis longtemps est enfin à portée de main.",
+      "funny": "Cette année, c'est toi le personnage principal ! Tout le monde a les yeux rivés sur toi – même quand tu galères à ouvrir un sac de courses d'une seule main.",
+      "roastExtra": "Pense aux lunettes de soleil : tu risques d'éblouir la concurrence sans faire exprès.",
+      "motto": "Brille fort – ou au moins doucement.",
+      "luckyItem": "Des paillettes qui ne partent jamais vraiment"
+    },
+    "ring": {
+      "name": "Anneau",
+      "classic": "Un signe d'engagement solide, de fidélité et d'un cycle qui se boucle harmonieusement. Un lien important va s'approfondir.",
+      "funny": "La boucle est bouclée ! Soit c'est le grand engagement, soit un abonnement louchement difficile à résilier, soit tu finis enfin par ne faire qu'un avec ta chaise de bureau préférée.",
+      "roastExtra": "D'ailleurs, le trou au milieu est réservé à tes nouvelles excuses.",
+      "motto": "Tout tourne – et cette fois, dans ton sens.",
+      "luckyItem": "Un stylo qui ne disparaît pas au bout de cinq minutes"
+    },
+    "schluessel": {
+      "name": "Clé",
+      "classic": "De nouvelles portes s'ouvrent devant toi. Tu trouves enfin la solution à un problème qui te trottait dans la tête depuis longtemps.",
+      "funny": "Tu trouves enfin la réponse à une grande question existentielle – et au passage, les clés de ton appart que tu cherches depuis mardi.",
+      "roastExtra": "Attention : toutes les portes ouvertes ne mènent pas au frigo, mais les meilleures, si.",
+      "motto": "Déverrouiller plutôt qu'attendre.",
+      "luckyItem": "Un trousseau de clés suspectement bruyant"
+    },
+    "anker": {
+      "name": "Ancre",
+      "classic": "Stabilité, sécurité et repères solides te donnent le vent en poupe. C'est le bon moment pour jeter l'ancre et t'enraciner.",
+      "funny": "Peu importe la houle de la nouvelle année, tu restes aussi zen que si tu venais de décrocher la dernière place de parking à l'ombre.",
+      "roastExtra": "Parfois, « jeter l'ancre » veut juste dire : mettre son téléphone en mode avion.",
+      "motto": "Pieds sur terre, sourire léger.",
+      "luckyItem": "Des chaussettes avec une adhérence suspecte"
+    },
+    "krone": {
+      "name": "Couronne",
+      "classic": "Reconnaissance, succès et rôle de leader t'attendent. Tes efforts sont enfin récompensés à leur juste valeur.",
+      "funny": "Cette année, ton ego a officiellement le droit de voyager en première classe. Et oui, le groupe de discussion a enfin admis que tu avais raison depuis le début.",
+      "roastExtra": "Replace ta couronne avant d'appuyer encore par erreur sur « Répondre à tous ».",
+      "motto": "Majestueux, mais avec de l'humour.",
+      "luckyItem": "Un mug avec une petite vibe royale"
+    },
+    "katze": {
+      "name": "Chat",
+      "classic": "Indépendance, intuition fine et sixième sens te guident. Fais confiance à ton instinct.",
+      "funny": "Cette année, tu fais exactement ce qui te plaît, tu dors au moins 14 % de plus et tu pousses élégamment tes corvées du bord de la table d'un coup de patte.",
+      "roastExtra": "Câlins uniquement sur rendez-vous – et de préférence avec des friandises.",
+      "motto": "D'abord ronronner, ensuite décider.",
+      "luckyItem": "Un coin de soleil libre par terre"
+    },
+    "mond": {
+      "name": "Croissant de lune",
+      "classic": "Changement, créativité et rêves inspirants rythment l'année à venir. C'est dans le calme que mûrissent tes meilleures idées.",
+      "funny": "Cette année, tes éclairs de génie arrivent à 2 h 43 pile sous la couette – et au petit-déj, tu en as déjà oublié la moitié.",
+      "roastExtra": "Pose un carnet à côté du lit, petit génie !",
+      "motto": "Créatif la nuit, improvisé le matin.",
+      "luckyItem": "Un oreiller suspectement confortable"
+    },
+    "blitz": {
+      "name": "Éclair",
+      "classic": "Rebondissements rapides, énergie fraîche et percées spontanées mettent du rythme dans ton année.",
+      "funny": "Ton année va ressembler à un bon espresso à jeun : réveil brutal, un peu chaotique, mais étrangement hyper productif.",
+      "roastExtra": "Garde un œil sur le niveau de batterie – le tien comme celui de ton téléphone.",
+      "motto": "Et paf – soudain ça roule.",
+      "luckyItem": "Une batterie externe qui est vraiment chargée"
+    },
+    "fisch": {
+      "name": "Poisson",
+      "classic": "Prospérité, réussite fluide et belle santé. Tu nages sans effort dans la bonne direction.",
+      "funny": "Tout glisse comme sur des roulettes ! Tu esquives les petits moments gênants et les réunions du lundi avec tellement d'aisance que même une anguille huilée serait jalouse.",
+      "roastExtra": "Évite juste de mordre à chaque promo piège en ligne.",
+      "motto": "Contourne le stress avec élégance.",
+      "luckyItem": "Une gourde étonnamment pleine"
+    },
+    "baum": {
+      "name": "Arbre",
+      "classic": "Croissance, ancrage profond et succès durable. Ce que tu sèmes cette année portera des fruits longtemps.",
+      "funny": "Enfin une vraie croissance ! Ton compte en banque, tes plantes ou au moins ta patience prennent du galon – sauf peut-être le basilic du supermarché.",
+      "roastExtra": "N'oublie pas d'arroser. Toi aussi, d'ailleurs.",
+      "motto": "Pousser doucement, rester solide.",
+      "luckyItem": "Une plante qui survit par miracle"
+    },
+    "tannenbaum": {
+      "name": "Sapin",
+      "classic": "Constance, confiance et une belle année pour la famille et les amis.",
+      "funny": "Même en juillet, tu gardes le calme olympien d'un sapin en décembre – et tu ne lâches quelques épines que si quelqu'un pique dans tes snacks.",
+      "roastExtra": "Petit rappel : en février au plus tard, tu peux vraiment ranger les guirlandes.",
+      "motto": "Garder l'esprit toujours vert.",
+      "luckyItem": "Un bon bol d'air de forêt (ou un sapin sent-bon)"
+    },
+    "kleeblatt": {
+      "name": "Trèfle",
+      "classic": "Une vraie année porte-bonheur ! Des hasards inattendus viennent te donner un coup de pouce pile au bon moment.",
+      "funny": "Statistiquement, cette année tu as tous les feux au vert, le dernier croissant de la boulangerie et la plus belle part de pizza.",
+      "roastExtra": "Tu peux tenter le loto – mais ramène d'abord les bouteilles vides.",
+      "motto": "La chance sourit à qui avance avec le sourire.",
+      "luckyItem": "Une pièce de 2 euros trouvée par hasard"
+    },
+    "pilz": {
+      "name": "Champignon porte-bonheur",
+      "classic": "Une grande chance qui arrive sur la pointe des pieds. Un heureux concours de circonstances t'offre un bel élan.",
+      "funny": "Tu es officiellement verni ! Même si tu oublies ton parapluie sous l'averse, il y a comme par hasard un café avec des gâteaux incroyables juste à côté.",
+      "roastExtra": "Par contre, évite quand même de goûter tous les champignons des bois.",
+      "motto": "Ça pousse tout seul comme par magie.",
+      "luckyItem": "Un bonnet qui te va étonnamment bien"
+    },
+    "schiff": {
+      "name": "Voilier",
+      "classic": "Départ, nouveaux horizons et beaux voyages en perspective. Hisse les voiles pour tes projets audacieux.",
+      "funny": "Alerte envie d'évasion ! Ton prochain voyage va être légendaire – même si, en faisant ta valise, tu es encore persuadé qu'il te faut 9 paires de chaussettes pour un week-end.",
+      "roastExtra": "Bon vent et belle mer, mais évite de faire tomber le téléphone à l'eau.",
+      "motto": "Commander son propre vent arrière.",
+      "luckyItem": "Un passeport sans coins cornés"
+    },
+    "rakete": {
+      "name": "Fusée",
+      "classic": "Une ascension fulgurante et des progrès rapides t'attendent. Tes projets décollent enfin.",
+      "funny": "3, 2, 1 – décollage ! Cette année, tu lances au moins une idée tellement bonne que même ta flemme intérieure applaudit un instant.",
+      "roastExtra": "Pense juste à prévoir aussi un atterrissage de temps en temps.",
+      "motto": "À fond les manettes, les yeux vers les étoiles.",
+      "luckyItem": "Un café prêt pour le décollage"
+    },
+    "drache": {
+      "name": "Dragon",
+      "classic": "Grande force, courage et énergie protectrice. Tu relèves même les défis les plus coriaces avec brio.",
+      "funny": "Inarrêtable ! Cette année, tu ne craches du feu (gentiment) que si quelqu'un te propose de partir randonner le week-end à 7 h du matin.",
+      "roastExtra": "D'ailleurs, ton trésor de dragon a tout à fait le droit d'être composé de bons bouquins et de pâtes.",
+      "motto": "Indomptable, généreux, impossible à freiner.",
+      "luckyItem": "Une sauce piquante pour les cas d'urgence"
+    },
+    "schmetterling": {
+      "name": "Papillon",
+      "classic": "Métamorphose, légèreté et renouveau. L'ancien s'efface pour laisser éclore quelque chose de magnifique.",
+      "funny": "Année glow-up ! Tu sors du cocon, tu dis « non » trois fois plus souvent aux rendez-vous inutiles et tu papillonnes avec plus de classe que jamais.",
+      "roastExtra": "Avant de t'envoler, vérifie vite fait que ton pantalon est à l'endroit.",
+      "motto": "La légèreté est un super-pouvoir.",
+      "luckyItem": "Une pièce colorée dans ton dressing"
+    },
+    "eule": {
+      "name": "Hibou",
+      "classic": "Sagesse, clairvoyance et décisions avisées. Tu cernes les situations bien avant les autres.",
+      "funny": "Ton petit côté « je-sais-tout » reçoit cette année son diplôme officiel. Et franchement : tu grilles la plupart des dramas en 3 secondes chrono.",
+      "roastExtra": "Veiller la nuit rend sage – mais le café aide quand même.",
+      "motto": "Observer d'abord, juger ensuite.",
+      "luckyItem": "Des lunettes (ou le regard qui sait tout)"
+    },
+    "geist": {
+      "name": "Fantôme",
+      "classic": "Les secrets se dévoilent et les vieilles pensées tirent leur révérence. Un petit fantôme du passé laisse place à une belle clarté.",
+      "funny": "Bouh ! Cette année, tu ne ghostes que tes mauvaises habitudes (et peut-être un groupe WhatsApp où plus personne ne parle). Tes vieux soucis s'évaporent !",
+      "roastExtra": "Parfois, « invisible sur le canapé » reste le meilleur déguisement.",
+      "motto": "Fini les frayeurs, place au fun.",
+      "luckyItem": "Un plaid douillet pour disparaître dessous"
+    },
+    "wolke": {
+      "name": "Nuage",
+      "classic": "Rêves, imagination et doux soulagement. Après une courte averse, ton ciel s'éclaircit complètement.",
+      "funny": "Cette année, tu flottes un peu au-dessus de la mêlée – ou sur un petit nuage parce que tout est enfin bien synchronisé dans ton Cloud.",
+      "roastExtra": "Pas besoin de parapluie, juste une bonne rêverie.",
+      "motto": "Tête haute, épaules détendues.",
+      "luckyItem": "Un sweat à capuche ridiculement doux"
+    },
+    "regenschirm": {
+      "name": "Parapluie",
+      "classic": "Protection dans les moments agités. Tu es parfaitement équipé si quelques petits obstacles se présentent.",
+      "funny": "Tu restes sec comme un biscuit, même quand tout le monde patauge dans le chaos autour de toi. Ton secret ? Une bonne réserve de sarcasme et un K-way.",
+      "roastExtra": "Test de tempête validé, tant qu'il ne se retourne pas.",
+      "motto": "Bien abrité sous chaque averse.",
+      "luckyItem": "Un parapluie qui n'est PAS cassé dans l'entrée"
+    },
+    "vogel": {
+      "name": "Oiseau",
+      "classic": "Liberté, bonnes nouvelles et sérénité t'accompagnent. Un message réjouissant ne va pas tarder à arriver.",
+      "funny": "Tu gazouilles gaiement toute l'année et tu reçois de super nouvelles – en espérant que ce ne soit pas un pigeon qui chante à 5 h 15 devant ta fenêtre.",
+      "roastExtra": "Prends de la hauteur au lieu de cogiter.",
+      "motto": "Libre comme porté par le vent.",
+      "luckyItem": "Une fenêtre grande ouverte au printemps"
+    },
+    "elefant": {
+      "name": "Éléphant",
+      "classic": "Force, chance et mémoire d'éléphant. Tu construis sereinement des bases solides.",
+      "funny": "Solide, tranquille et impossible de te faire oublier quoi que ce soit – surtout pas qui te doit encore un café ou 20 balles.",
+      "roastExtra": "Aucun magasin de porcelaine ne te fait peur cette année.",
+      "motto": "Rester zen, voir grand.",
+      "luckyItem": "Un bon carnet pour noter toutes tes petites victoires"
+    },
+    "schwein": {
+      "name": "Cochon porte-bonheur",
+      "classic": "Chance classique du Nouvel An, abondance et prospérité ! Littéralement : tu vas avoir une chance de cochon.",
+      "funny": "Énergie jackpot ! Cette année, tu as tellement de bol insolent que les autres vont croire que tu as débloqué le code de triche de la vraie vie.",
+      "roastExtra": "Prends le deuxième dessert – l'oracle te l'autorise officiellement.",
+      "motto": "Avoir un sacré pot, tout simplement.",
+      "luckyItem": "Une tirelire bien remplie (ou une assiette à dessert)"
+    },
+    "schnecke": {
+      "name": "Escargot",
+      "classic": "La patience paie. Avance à ton rythme sans pression – tu arriveras au but sereinement et sûrement.",
+      "funny": "Permission officielle d'aller doucement ! Courir partout, c'est tellement l'an dernier. Ta maison, tu la portes déjà sur le dos – jogging inclus.",
+      "roastExtra": "Qui court trop vite rate les plus beaux paysages.",
+      "motto": "Ton rythme est le bon.",
+      "luckyItem": "Un dimanche tranquille sans réveil"
+    },
+    "haus": {
+      "name": "Maison",
+      "classic": "Réconfort, joli chez-soi et bonnes nouvelles côté famille ou logement.",
+      "funny": "Chez soi, c'est là où le Wi-Fi se connecte tout seul. Cette année, tu rends ton nid tellement douillet que sortir boire un verre ressemble soudain à un marathon.",
+      "roastExtra": "Prédiction bonus : tu vas forcément acheter une nouvelle bougie ou un plaid.",
+      "motto": "Poser ses valises et se sentir bien.",
+      "luckyItem": "Des chaussons grand luxe"
+    },
+    "tasse": {
+      "name": "Tasse à café",
+      "classic": "Belles discussions, convivialité et pauses bienfaisantes accompagnent ton année.",
+      "funny": "Ton symbole carburant perso ! 2027 sera marqué par des pauses café légendaires, des discussions vraies et au moins 400 « Attends, d'abord un café ».",
+      "roastExtra": "Fais juste gaffe à ne pas oublier la tasse vide dans le micro-ondes.",
+      "motto": "Se réveiller, rire, savourer.",
+      "luckyItem": "Ton mug absolument préféré"
+    },
+    "kelch": {
+      "name": "Verre à vin",
+      "classic": "Fêtes, convivialité et belles occasions de trinquer sont au programme.",
+      "funny": "Tu as suspectement beaucoup d'occasions de faire tinter les verres cette année ! Champagne, jus de pomme pétillant ou eau gazeuse : à la tienne.",
+      "roastExtra": "Pense à boire un verre d'eau entre deux – ton toi de demain te remercie d'avance.",
+      "motto": "Célèbre aussi les petites victoires.",
+      "luckyItem": "Un tire-bouchon qu'on trouve du premier coup"
+    },
+    "brezel": {
+      "name": "Bretzel",
+      "classic": "Des chemins entrelacés s'assemblent à merveille. Un signe de gourmandise et d'amitié fidèle.",
+      "funny": "Un peu tordu, bien croustillant et adoré de tous ! Ton année aura le mélange parfait entre sel, beurre et une petite embrouille étonnamment chouette dans la tête.",
+      "roastExtra": "Pense juste à partager équitablement les gros grains de sel avant.",
+      "motto": "Bien noué, ça tient plus longtemps.",
+      "luckyItem": "Un bretzel beurré tout juste sorti du four"
+    },
+    "flamme": {
+      "name": "Flamme",
+      "classic": "Passion, énergie d'action et nouveau départ étincelant allument ton enthousiasme.",
+      "funny": "Chaud devant ! Cette année, tu t'enflammes pour tes projets – fais juste gaffe en cuisinant à ne pas mettre aussi le feu au papier cuisson.",
+      "roastExtra": "La passion c'est génial. Tester le détecteur de fumée aussi.",
+      "motto": "Du feu pour ce qui compte vraiment.",
+      "luckyItem": "Des allumettes qui s'allument du premier coup"
+    },
+    "blume": {
+      "name": "Fleur",
+      "classic": "Joie, créativité et période florissante dans ta vie personnelle t'attendent.",
+      "funny": "Cette année, tu t'épanouis grave ! Et contrairement à tes voisins, tu n'as besoin ni d'engrais hors de prix ni d'un souffleur de feuilles.",
+      "roastExtra": "Prends le temps de temps en temps d'être juste joli à regarder.",
+      "motto": "Éclore sans stress.",
+      "luckyItem": "Un bouquet frais rien que pour toi"
+    },
+    "diamant": {
+      "name": "Diamant",
+      "classic": "Valeur, clarté et gain inespéré. Quelque chose de précieux entre dans ta vie.",
+      "funny": "C'est sous la pression que tu brilles le plus – ça vaut pour tes deadlines comme pour tes excuses improvisées. Vibes grand luxe incluses !",
+      "roastExtra": "Indestructible, mais évite quand même de te le lâcher sur le gros orteil.",
+      "motto": "Bien taillé, assez solide.",
+      "luckyItem": "Un truc qui brille de façon totalement inutile et belle"
+    },
+    "sanduhr": {
+      "name": "Sablier",
+      "classic": "Timing parfait ! Un projet est bientôt mûr – utilise ce temps précieux avec sagesse.",
+      "funny": "Ton heure est venue ! Tu arrives enfin à boucler les trucs à temps… bon, disons souvent 4 minutes après l'heure prévue, mais c'est déjà énorme.",
+      "roastExtra": "La procrastination est aussi une forme de gestion du temps.",
+      "motto": "Un bon timing bat la perfection.",
+      "luckyItem": "Un réveil que tu ne repousses pas trois fois"
+    },
+    "berg": {
+      "name": "Sommet",
+      "classic": "Les objectifs élevés sont à portée. Avec un peu d'endurance, une vue fantastique t'attend.",
+      "funny": "Montée raide, vue grandiose – et une fois en haut, d'abord un verre au sommet hors de prix mais absolument légendaire.",
+      "roastExtra": "De bonnes chaussures, c'est déjà la moitié du chemin.",
+      "motto": "Pas à pas jusqu'au sommet.",
+      "luckyItem": "Un sac à dos sans banane oubliée au fond"
+    },
+    "pfeil": {
+      "name": "Flèche",
+      "classic": "Détermination et clarté te mènent droit dans le mille. Une réussite est dans l'air.",
+      "funny": "Fini de tourner autour du pot ! Cette année tu vises juste à tous les coups – en date, au boulot ou simplement pour te garer en créneau.",
+      "roastExtra": "Vérifie vite fait que c'est la bonne cible avant de décocher.",
+      "motto": "Cap clair, plein élan.",
+      "luckyItem": "Une concentration qui dure plus de 5 minutes"
+    },
+    "note": {
+      "name": "Note de musique",
+      "classic": "Joie de vivre, harmonie et journées entraînantes. Tu retrouves enfin le rythme parfait.",
+      "funny": "Ton année va avoir une sacrée bande-son ! Même le ménage passe crème quand tu chantes faux à tue-tête par-dessus.",
+      "roastExtra": "C'est sous la douche que l'acoustique est la meilleure.",
+      "motto": "Monter le son, suivre le groove.",
+      "luckyItem": "Tes écouteurs (toujours chargés à bloc)"
+    },
+    "kaktus": {
+      "name": "Cactus",
+      "classic": "Résistance et endurance. Tu traverses même les périodes sèches avec aplomb.",
+      "funny": "Facile à vivre, coriace et avec des limites saines ! Qui vient te chercher des noises repart avec une petite pique pleine de charme – et sinon, tu n'as presque besoin d'aucun arrosage.",
+      "roastExtra": "Câlins uniquement sur demande préalable.",
+      "motto": "Robuste, sec, increvable.",
+      "luckyItem": "Une plante qui te survivra même à toi"
+    },
+    "dino": {
+      "name": "Dinosaure",
+      "classic": "Force primitive et grande endurance. Un vieux sujet refait surface et cette fois tu le maîtrises.",
+      "funny": "Un classique absolu ! Cette année tu traces ta route sans trembler – que ce soit avec un long cou ou de petits bras de T-Rex devant le rayon biscuits.",
+      "roastExtra": "Extinction annulée. Tu restes légendaire.",
+      "motto": "Penser grand, rire fort.",
+      "luckyItem": "Des nuggets de dinosaure (plat officiel de l'oracle)"
+    },
+    "ente": {
+      "name": "Canard",
+      "classic": "Légèreté et protection. Cette année, les désagréments glissent simplement sur toi.",
+      "funny": "Glisser peinard sur le lac en surface tout en pédalant à fond sous l'eau : c'est ta technique ! Et les remarques bêtes glissent sur toi comme la pluie.",
+      "roastExtra": "Garde un canard en plastique sous la main pour les réunions de crise importantes.",
+      "motto": "Tout glisse tranquillement.",
+      "luckyItem": "Une soirée libre dans la baignoire"
+    },
+    "hut": {
+      "name": "Chapeau haut-de-forme",
+      "classic": "Élégance, surprises et main heureuse. Ton année cache plus de tours qu'on ne l'imagine.",
+      "funny": "Statut magicien débloqué ! Cette année, tu sors à coup sûr au moins un as (ou un câble de chargeur égaré) de ton chapeau.",
+      "roastExtra": "Lapins en option, applaudissements obligatoires.",
+      "motto": "Avec style et un brin de malice.",
+      "luckyItem": "Une entrée chic sortie de nulle part"
+    },
+    "brille": {
+      "name": "Lunettes",
+      "classic": "Vision parfaitement claire ! Une situation confuse s'éclaircit et tu vois ce qui compte vraiment.",
+      "funny": "Clarté maximale ! Tu repères enfin tous les red flags à temps – et tu retrouves peut-être tes lunettes avant d'avoir passé 10 minutes à les chercher sur ta propre tête.",
+      "roastExtra": "Un petit coup de chiffon aide pour les finances comme pour la vue.",
+      "motto": "Voir net, sourire tranquille.",
+      "luckyItem": "Un chiffon microfibre tout propre"
+    },
+    "ei": {
+      "name": "Œuf",
+      "classic": "Un tout nouveau départ, protection et fertilité. Un projet n'attend plus qu'à éclore.",
+      "funny": "Il y a quelque chose de génial qui couve en toi ! Tant que tu ne te lèves pas du pied gauche cette année, il va en sortir une vraie belle surprise.",
+      "roastExtra": "Attention aux sols glissants – et au minuteur à œufs.",
+      "motto": "Tout est encore possible à l'intérieur.",
+      "luckyItem": "Un œuf à la coque cuit à la perfection"
+    },
+    "stiefel": {
+      "name": "Botte",
+      "classic": "Un long chemin mène au but. Randos, voyages et pas décidés t'apportent un nouvel élan.",
+      "funny": "Les 10 000 pas par jour, tu les fais les doigts dans le nez cette année – au pire parce que tu dois revenir trois fois vérifier que les plaques sont bien éteintes.",
+      "roastExtra": "Mieux vaut de bonnes semelles que des excuses rigides.",
+      "motto": "Juste se mettre en marche.",
+      "luckyItem": "Des chaussures garanties sans ampoules"
+    },
+    "glocke": {
+      "name": "Cloche",
+      "classic": "De bonnes nouvelles et des moments festifs sonnent le début d'un nouveau chapitre.",
+      "funny": "Ding-dong ! Cette année, la chance sonne à ta porte – en espérant que ce ne soit pas juste le livreur pour les voisins du quatrième.",
+      "roastExtra": "Mets quand même les notifications en silencieux.",
+      "motto": "Accueillir les bonnes nouvelles.",
+      "luckyItem": "Un coup de fil qui te fait vraiment plaisir"
+    },
+    "donut": {
+      "name": "Donut",
+      "classic": "Doux moments, gourmandise et harmonie. La boucle se referme agréablement.",
+      "funny": "Sucré, tout rond et avec un mystérieux trou au milieu – exactement comme tes plans du dimanche ! Offre-toi délibérément plus de vermicelles colorés cette année.",
+      "roastExtra": "Officiellement, les calories ne comptent pas le soir du Réveillon.",
+      "motto": "Ne jamais remettre le sucré à demain.",
+      "luckyItem": "Une boîte avec des vermicelles colorés"
+    },
+    "schere": {
+      "name": "Ciseaux",
+      "classic": "Une coupe nette te libère. Il est temps de laisser le superflu derrière toi et de repartir à neuf.",
+      "funny": "Cric-crac ! Cette année, tu coupes sans pitié les vieilles excuses, les abonnements bizarres et les chaussettes célibataires.",
+      "roastExtra": "Évite quand même de te couper la frange tout seul à 2 h du mat.",
+      "motto": "Couper le lest, faire de la place.",
+      "luckyItem": "Une paire de ciseaux qui coupe vraiment"
+    },
+    "knochen": {
+      "name": "Os",
+      "classic": "Amitié fidèle, sens des réalités et un os dur à ronger que tu finis par craquer haut la main.",
+      "funny": "Tu as du mordant ! Sur un objectif corsé, tu ne lâches rien, aussi tenace qu'un chien avec sa balle préférée – et tu gagnes à la fin.",
+      "roastExtra": "N'oublie pas la friandise de récompense après coup.",
+      "motto": "S'accrocher, ça finit par payer.",
+      "luckyItem": "Une bande d'amis vraiment fidèles"
+    }
+  }
+}

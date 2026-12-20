@@ -1,72 +1,52 @@
 /**
- * Zinnli Orakel-Engine
+ * Zinnli Orakel-Engine (mehrsprachig)
  * Verbindet das erkannte Symbol mit echten geometrischen Eigenschaften des Scans
  * (Löcher, Zacken, Nebentropfen, Kompaktheit) zu einer persönlichen Vorhersage.
  */
 
 import { ZINNLI_CONFIG } from './config.js';
-
-const FUNNY_INTROS = [
-  'Das Zinn hat gesprochen',
-  'Frisch aus dem kalten Wasser gefischt',
-  'Unser hochwissenschaftliches Orakel meldet',
-  'Die Nebel über dem Raclette-Grill lichten sich',
-  'Mit 100 % Silvester-Bauchgefühl erkannt'
-];
-
-const CLASSIC_INTROS = [
-  'Die Form deines Gusses offenbart',
-  'Im Spiegel des Zinns zeigt sich',
-  'Ein altes Neujahrszeichen weist auf'
-];
+import { t, tRaw } from './i18n.js';
 
 export function buildGeometryTraits(descriptors, dropletCount = 0) {
   const traits = [];
 
   if (descriptors.holes >= 1) {
+    const many = descriptors.holes > 1;
     traits.push({
-      label: descriptors.holes > 1 ? `${descriptors.holes} Öffnungen` : 'Mit Öffnung',
-      funny:
-        descriptors.holes > 1
-          ? `Gleich ${descriptors.holes} Löcher im Guss – das bedeutet doppelten Durchblick (oder ein leicht durchlöchertes Budget nach Weihnachten).`
-          : 'Ein echtes Loch im Zinn: Irgendwo geht dir endlich ein Licht auf – ein klassisches Zeichen für den großen Durchbruch!',
-      classic: 'Eine Öffnung im Guss symbolisiert Durchblick, Klarheit und eine offene Tür.'
+      label: many ? t('traitHoleManyLabel', { n: descriptors.holes }) : t('traitHoleOneLabel'),
+      funny: many ? t('traitHoleManyFunny', { n: descriptors.holes }) : t('traitHoleOneFunny'),
+      classic: t('traitHoleClassic')
     });
   }
 
   if (descriptors.solidity < 0.62) {
     traits.push({
-      label: 'Wild gezackt',
-      funny: 'Ganz schön zackig! Dein Jahr wird definitiv nicht langweilig – eher Plot-Twist statt Wartezimmer.',
-      classic: 'Die ausgeprägten Zacken stehen für Dynamik, Kreativität und lebhafte Ereignisse.'
+      label: t('traitJaggedLabel'),
+      funny: t('traitJaggedFunny'),
+      classic: t('traitJaggedClassic')
     });
   } else if (descriptors.solidity > 0.82) {
     traits.push({
-      label: 'Kompakt & rund',
-      funny: 'Schön kompakt gegossen – das heißt: Fokus, Ruhe und verdächtig wenig unnötiges Drama.',
-      classic: 'Eine geschlossene, kompakte Form verheißt Ausgeglichenheit und innere Stärke.'
+      label: t('traitCompactLabel'),
+      funny: t('traitCompactFunny'),
+      classic: t('traitCompactClassic')
     });
   }
 
   if (descriptors.aspectRatio > 1.85) {
     traits.push({
-      label: 'Langgestreckt',
-      funny: 'Richtig lang gezogen: Entweder wartet eine weite Reise oder ein verdächtig langes Projekt-Meeting.',
-      classic: 'Die gestreckte Linie deutet auf Aufbruch, Bewegung und neue Wege hin.'
+      label: t('traitLongLabel'),
+      funny: t('traitLongFunny'),
+      classic: t('traitLongClassic')
     });
   }
 
   if (dropletCount > 0) {
+    const many = dropletCount > 1;
     traits.push({
-      label: `${dropletCount} Nebentropfen`,
-      funny:
-        dropletCount === 1
-          ? 'Plus 1 kleiner Nebentropfen: ein Mini-Glückssplitter für zwischendurch (z. B. Gratis-Dessert).'
-          : `Plus ${dropletCount} Nebentropfen: viele kleine Glücksfälle, Nebenprojekte oder spontane Snacks.`,
-      classic:
-        dropletCount === 1
-          ? 'Ein begleitender Tropfen kündigt eine erfreuliche Nebenüberraschung an.'
-          : `${dropletCount} kleine Begleittropfen deuten auf viele glückliche Kleinigkeiten hin.`
+      label: many ? t('traitDropManyLabel', { n: dropletCount }) : t('traitDropOneLabel'),
+      funny: many ? t('traitDropManyFunny', { n: dropletCount }) : t('traitDropOneFunny'),
+      classic: many ? t('traitDropManyClassic', { n: dropletCount }) : t('traitDropOneClassic')
     });
   }
 
@@ -89,7 +69,8 @@ export function createPrediction({
   };
 
   const traits = buildGeometryTraits(descriptors, dropletCount);
-  const intro = mode === 'classic' ? pickIdx(CLASSIC_INTROS, 1) : pickIdx(FUNNY_INTROS, 2);
+  const introList = mode === 'classic' ? tRaw('classicIntros') : tRaw('funnyIntros');
+  const intro = Array.isArray(introList) ? pickIdx(introList, mode === 'classic' ? 1 : 2) : String(introList);
   const cleanName = personName.trim();
   const mainText = mode === 'classic' ? symbol.classic : symbol.funny;
   const bonusText =
@@ -97,13 +78,9 @@ export function createPrediction({
       ? symbol.roastExtra
       : traits.length
         ? traits[0].classic
-        : `Nimm das Motto „${symbol.motto}“ als leisen Begleiter mit ins Jahr ${year}.`;
+        : t('classicBonusFallback', { motto: symbol.motto, year });
 
-  const headline = cleanName
-    ? `${cleanName}, ${year} bringt dir: ${symbol.name}`
-    : `${symbol.name} für dein ${year}`;
-
-  const luckScore = Math.max(1, Math.min(5, symbol.luck + (dropletCount > 0 && symbol.luck < 5 ? 0 : 0)));
+  const luckScore = Math.max(1, Math.min(5, symbol.luck));
 
   return {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -119,7 +96,6 @@ export function createPrediction({
     confidence,
     luck: luckScore,
     intro,
-    headline,
     mainText,
     bonusText,
     motto: symbol.motto,
