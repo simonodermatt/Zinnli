@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zinnli – Silvester-Orakel</title>
+  <meta name="description" content="Scanne dein Zinngießen-Foto, entdecke die Umrisse und lass dir eine witzige oder mystische Vorhersage fürs neue Jahr geben." />
+  <meta name="theme-color" content="#0B1026" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Zinnli" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="starfield-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <button id="btn-home" class="brand" type="button" aria-label="Zur Startseite">
+        <img src="./icon-192.png" alt="Zinnli Logo" class="brand-logo" />
+        <span class="brand-name">Zinnli</span>
+        <span id="year-badge" class="year-badge">2027</span>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="btn-sound" class="icon-btn" type="button" title="Ton an/aus" aria-label="Ton an/aus" aria-pressed="false">
+          <span id="sound-icon">🔇</span>
+        </button>
+        <button id="btn-history" class="icon-btn" type="button" title="Gieß-Protokoll" aria-label="Gieß-Protokoll">
+          <span>📜</span>
+          <span id="history-count" class="badge hidden">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hidden file inputs for native camera & gallery -->
+    <input id="input-camera" type="file" accept="image/*" capture="environment" class="sr-only" />
+    <input id="input-gallery" type="file" accept="image/*" class="sr-only" />
+
+    <!-- Screen 1: Home -->
+    <main id="screen-home" class="screen active">
+      <section class="hero">
+        <div class="logo-orb">
+          <img src="./logo.png" alt="Zinnli App-Logo" class="hero-logo" />
+          <div class="logo-ring" aria-hidden="true"></div>
+        </div>
+        <h1 class="hero-title">Was steckt in deinem <span class="gold-text">Zinnli</span>?</h1>
+        <p class="hero-subtitle">
+          Foto knipsen, Umrisse scannen &amp; sofort eine witzige oder mystische Vorhersage für <strong id="hero-year">2027</strong> abstauben.
+        </p>
+      </section>
+
+      <section class="glass-card home-panel">
+        <label class="field-label" for="input-name">Für wen wird gegossen? <span class="muted">(optional)</span></label>
+        <input id="input-name" class="text-input" type="text" maxlength="24" placeholder="z. B. Mia, Timo, Oma Trudi …" autocomplete="off" />
+
+        <div class="mode-switch" role="group" aria-label="Tonfall wählen">
+          <button type="button" class="mode-btn active" data-mode="funny">😄 Witzig</button>
+          <button type="button" class="mode-btn" data-mode="classic">🔮 Mystisch</button>
+        </div>
+
+        <button id="btn-open-camera" class="btn btn-primary btn-lg" type="button">
+          <span>📸</span> Foto scannen
+        </button>
+
+        <div class="btn-row">
+          <button id="btn-open-live" class="btn btn-secondary" type="button">
+            <span>🎯</span> Live-Scanner
+          </button>
+          <button id="btn-open-gallery" class="btn btn-secondary" type="button">
+            <span>🖼️</span> Galerie
+          </button>
+        </div>
+
+        <button id="btn-try-demo" class="btn btn-ghost" type="button">
+          <span>✨</span> Demo-Guss sofort testen
+        </button>
+      </section>
+
+      <section class="tips-strip">
+        <span class="tip-pill">📄 Weißes Blatt drunter</span>
+        <span class="tip-pill">💡 Kurz Blitz / Licht an</span>
+        <span class="tip-pill">🔒 100 % offline &amp; lokal</span>
+      </section>
+
+      <button id="btn-install" class="install-banner hidden" type="button">
+        <span>📲</span>
+        <span id="install-text">Als App auf dem Handy installieren</span>
+      </button>
+    </main>
+
+    <!-- Screen 2: Live Camera -->
+    <section id="screen-camera" class="screen">
+      <div class="viewfinder-card">
+        <video id="camera-video" playsinline muted autoplay></video>
+        <div class="viewfinder-guide" aria-hidden="true">
+          <div class="guide-frame"></div>
+          <p class="guide-text">Zinnfigur auf weißem Papier zentrieren</p>
+        </div>
+        <button id="btn-camera-close" class="overlay-close" type="button" aria-label="Kamera schließen">✕</button>
+      </div>
+
+      <div class="camera-controls">
+        <button id="btn-camera-gallery" class="btn btn-secondary" type="button">🖼️ Galerie</button>
+        <button id="btn-shutter" class="shutter-btn" type="button" aria-label="Foto aufnehmen">
+          <span class="shutter-inner"></span>
+        </button>
+        <button id="btn-camera-native" class="btn btn-secondary" type="button">📷 Kamera</button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Contour Tune -->
+    <section id="screen-tune" class="screen">
+      <div class="section-head">
+        <h2>Umriss prüfen</h2>
+        <p id="tune-status" class="muted">Kontur wird automatisch erkannt …</p>
+      </div>
+
+      <div class="preview-card">
+        <canvas id="tune-canvas"></canvas>
+        <div id="tune-chips" class="preview-chips"></div>
+      </div>
+
+      <div class="glass-card controls-card">
+        <div class="slider-row">
+          <label for="slider-threshold">
+            <span>Schwellenwert / Schatten</span>
+            <strong id="threshold-value">128</strong>
+          </label>
+          <input id="slider-threshold" type="range" min="15" max="240" value="128" />
+        </div>
+
+        <div class="chip-actions">
+          <button id="btn-toggle-invert" class="chip-btn" type="button" aria-pressed="false">🌗 Invertieren</button>
+          <button id="btn-toggle-mask" class="chip-btn" type="button" aria-pressed="false">👁️ Maske</button>
+          <button id="btn-rotate" class="chip-btn" type="button">↻ 90° drehen</button>
+          <button id="btn-auto-threshold" class="chip-btn" type="button">⚡ Auto</button>
+        </div>
+
+        <p id="tune-warning" class="warning-text hidden"></p>
+
+        <div class="btn-row">
+          <button id="btn-retake" class="btn btn-secondary" type="button">Neu knipsen</button>
+          <button id="btn-analyze" class="btn btn-primary" type="button">Form deuten ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Suspense Reveal -->
+    <section id="screen-reveal" class="screen reveal-screen">
+      <div class="reveal-orb">
+        <canvas id="reveal-canvas"></canvas>
+      </div>
+      <h2 id="reveal-title" class="reveal-title">Zinn wird befragt …</h2>
+      <p id="reveal-sub" class="muted">Umrisse werden mit dem Neujahrs-Orakel abgeglichen</p>
+      <div class="loading-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <!-- Screen 5: Result -->
+    <section id="screen-result" class="screen">
+      <div class="result-mode-row">
+        <div class="mode-switch compact" role="group" aria-label="Deutungsmodus">
+          <button type="button" class="mode-btn active" data-mode="funny">😄 Witzig</button>
+          <button type="button" class="mode-btn" data-mode="classic">🔮 Mystisch</button>
+        </div>
+        <button id="btn-result-new" class="chip-btn" type="button">📸 Neuer Guss</button>
+      </div>
+
+      <article class="glass-card result-card">
+        <p id="result-intro" class="result-intro">Das Zinn hat gesprochen</p>
+
+        <div class="result-visuals">
+          <div class="visual-box">
+            <canvas id="result-contour-canvas"></canvas>
+            <span>Dein Umriss</span>
+          </div>
+          <div class="visual-arrow" aria-hidden="true">≈</div>
+          <div class="visual-box svg-box">
+            <svg id="result-symbol-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <path id="result-symbol-path" d="" fill-rule="evenodd"></path>
+            </svg>
+            <span id="result-confidence">84 % Match</span>
+          </div>
+        </div>
+
+        <div class="result-heading">
+          <span id="result-emoji" class="result-emoji">✨</span>
+          <h2 id="result-name">Stern</h2>
+          <p id="result-meta" class="result-meta">Glück · ★★★★★</p>
+        </div>
+
+        <p id="result-main" class="result-main"></p>
+        <p id="result-bonus" class="result-bonus"></p>
+
+        <div id="result-traits" class="trait-list"></div>
+
+        <div class="motto-box">
+          <span class="motto-label">DEIN MOTTO <span id="motto-year">2027</span></span>
+          <strong id="result-motto"></strong>
+        </div>
+
+        <div class="lucky-row">
+          <span>🍀 Glücksbringer:</span>
+          <strong id="result-lucky"></strong>
+        </div>
+      </article>
+
+      <!-- Rorschach Top-Matches -->
+      <section class="glass-card rorschach-card">
+        <div class="rorschach-head">
+          <h3>Was siehst du noch?</h3>
+          <span id="rorschach-hint" class="muted">Tippe auf eine Alternative</span>
+        </div>
+        <div id="match-candidates" class="candidate-grid"></div>
+        <button id="btn-surprise-pick" class="btn btn-ghost btn-sm" type="button">🎲 Andere Form auswürfeln</button>
+      </section>
+
+      <div class="action-bar">
+        <button id="btn-share" class="btn btn-primary btn-lg" type="button">
+          <span>📤</span> Als Karte teilen
+        </button>
+        <button id="btn-save-note" class="btn btn-secondary btn-lg" type="button">
+          <span>📸</span> Nächster Gast
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: History -->
+  <div id="modal-history" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-backdrop" data-close="modal-history"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="history-modal-title">📜 Gieß-Protokoll</h2>
+        <button class="icon-btn" type="button" data-close="modal-history" aria-label="Schließen">✕</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+      <div class="modal-foot">
+        <button id="btn-clear-history" class="btn btn-ghost btn-sm hidden" type="button">Alle löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: iOS Install Help -->
+  <div id="modal-install" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-backdrop" data-close="modal-install"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="install-modal-title">📲 Zinnli installieren</h2>
+        <button class="icon-btn" type="button" data-close="modal-install" aria-label="Schließen">✕</button>
+      </div>
+      <div class="install-steps">
+        <p>So liegt <strong>Zinnli</strong> wie eine echte App auf deinem Home-Bildschirm (und klappt auch offline um Mitternacht!):</p>
+        <div class="step-item"><strong>iPhone / iPad (Safari):</strong> Unten auf <em>Teilen</em> (□↑) tippen → <em>„Zum Home-Bildschirm“</em> wählen.</div>
+        <div class="step-item"><strong>Android (Chrome):</strong> Oben rechts auf <em>⋮</em> tippen → <em>„App installieren“</em> oder <em>„Zum Startbildschirm“</em>.</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" type="button" data-close="modal-install">Alles klar!</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
